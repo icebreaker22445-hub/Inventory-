@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Device Tracker</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+    }
+    form, .admin-panel {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    input, select, button {
+      padding: 10px;
+      margin: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+    }
+    th {
+      background-color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <h1>📱 Device Tracker</h1>
+
+  <!-- Admin Panel -->
+  <div class="admin-panel">
+    <h3>Admin: Manage Devices</h3>
+    <input type="text" id="newDevice" placeholder="Add Device (e.g. iPhone 14)" />
+    <button onclick="addDevice()">Add Device</button>
+    <button onclick="removeDevice()">Remove Selected Device</button>
+    <select id="deviceList"></select>
+  </div>
+
+  <!-- Checkout Form -->
+  <form id="checkoutForm">
+    <h3>Checkout Device</h3>
+    <input type="text" id="userName" placeholder="Who took it?" required />
+    <select id="checkoutDevice" required></select>
+    <input type="date" id="checkoutDate" required />
+    <button type="submit">Log Checkout</button>
+  </form>
+
+  <!-- Records Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Device</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody id="recordsTable"></tbody>
+  </table>
+
+  <script>
+    const deviceList = document.getElementById('deviceList');
+    const checkoutDevice = document.getElementById('checkoutDevice');
+    const recordsTable = document.getElementById('recordsTable');
+    const form = document.getElementById('checkoutForm');
+
+    function syncDeviceDropdowns() {
+      checkoutDevice.innerHTML = deviceList.innerHTML;
+    }
+
+    function addDevice() {
+      const newDevice = document.getElementById('newDevice').value.trim();
+      if (newDevice) {
+        const option = document.createElement('option');
+        option.text = newDevice;
+        deviceList.add(option);
+        syncDeviceDropdowns();
+        document.getElementById('newDevice').value = '';
+      }
+    }
+
+    function removeDevice() {
+      const selectedIndex = deviceList.selectedIndex;
+      if (selectedIndex >= 0) {
+        deviceList.remove(selectedIndex);
+        syncDeviceDropdowns();
+      }
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('userName').value;
+      const device = checkoutDevice.value;
+      const date = document.getElementById('checkoutDate').value;
+
+      const row = document.createElement('tr');
+      row.innerHTML = `<td>${name}</td><td>${device}</td><td>${date}</td>`;
+      recordsTable.appendChild(row);
+
+      form.reset();
+    });
+
+    // Initial sync
+    syncDeviceDropdowns();
+  </script>
+</body>
+</html>
